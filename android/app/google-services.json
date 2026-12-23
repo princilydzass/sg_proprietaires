@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "193652834158",
+    "project_id": "sgconsultingimmo",
+    "storage_bucket": "sgconsultingimmo.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:193652834158:android:256a5644b3ea6aa2f94b7f",
+        "android_client_info": {
+          "package_name": "cg.starbotia.sg_proprietaires"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyADObY9F0x5kE6SmSHXndmEhZTHHADm6Tc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
