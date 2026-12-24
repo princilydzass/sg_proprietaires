@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import '../theme.dart';
+import '../ui/sg_ui.dart';
 import '../services/session_service.dart';
 import '../services/notification_service.dart';
 import 'accueil_screen.dart';
@@ -87,85 +87,125 @@ class _LoginScreenState extends State<LoginScreen> {
     if (mounted) setState(() => _chargement = false);
   }
 
-  InputDecoration _champ(String label, IconData icone) => InputDecoration(
-        labelText: label,
-        prefixIcon: Icon(icone, color: bleuSG),
+  InputDecoration _champ(String indice, {Widget? suffixe}) => InputDecoration(
+        hintText: indice,
         filled: true,
-        fillColor: Colors.white,
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: bleuSG, width: 2),
+        fillColor: const Color(0xFFf7f9fc),
+        suffixIcon: suffixe,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: Color(0xFFdfe4ec), width: 1.5),
         ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: SG.bleu, width: 1.5),
+        ),
+      );
+
+  Widget _libelle(String t) => Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Text(t, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: SG.texte)),
       );
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(28),
-            child: Column(
-              children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(24),
-                  child: Image.asset('assets/images/app_icon.jpg', width: 110, height: 110, fit: BoxFit.cover),
-                ),
-                const SizedBox(height: 18),
-                const Text('SG Consulting Immo',
-                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: bleuSG)),
-                const SizedBox(height: 4),
-                const Text('Espace propriétaire', style: TextStyle(fontSize: 15, color: bordeauxSG)),
-                const SizedBox(height: 36),
-                TextField(
-                  controller: _tel,
-                  keyboardType: TextInputType.phone,
-                  decoration: _champ('Numéro de téléphone', Icons.phone),
-                ),
-                const SizedBox(height: 16),
-                TextField(
-                  controller: _code,
-                  obscureText: _masquer,
-                  decoration: _champ('Code d\'accès', Icons.lock).copyWith(
-                    suffixIcon: IconButton(
-                      icon: Icon(_masquer ? Icons.visibility_off : Icons.visibility),
-                      onPressed: () => setState(() => _masquer = !_masquer),
+      backgroundColor: Colors.white,
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ClipRRect(
+              borderRadius: const BorderRadius.vertical(bottom: Radius.circular(36)),
+              child: Container(
+                height: 300,
+                color: SG.nuit,
+                child: Stack(children: [
+                  Positioned.fill(child: SgMotifs(couleur: Colors.white.withValues(alpha: 0.09))),
+                  Positioned(
+                    right: -110,
+                    bottom: -150,
+                    child: Container(
+                      width: 260,
+                      height: 260,
+                      decoration: const BoxDecoration(shape: BoxShape.circle, color: SG.bordeaux),
                     ),
                   ),
-                  onSubmitted: (_) => _connexion(),
-                ),
-                const SizedBox(height: 8),
-                CheckboxListTile(
-                  value: _resterConnecte,
-                  onChanged: (v) => setState(() => _resterConnecte = v ?? true),
-                  title: const Text('Rester connecté', style: TextStyle(fontSize: 14)),
-                  controlAffinity: ListTileControlAffinity.leading,
-                  contentPadding: EdgeInsets.zero,
-                  dense: true,
-                  activeColor: bleuSG,
-                ),
-                const SizedBox(height: 12),
-                SizedBox(
-                  width: double.infinity,
-                  height: 50,
-                  child: ElevatedButton(
-                    onPressed: _chargement ? null : _connexion,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: bleuSG,
-                      foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                    ),
-                    child: _chargement
-                        ? const CircularProgressIndicator(color: Colors.white)
-                        : const Text('Se connecter', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                  const Center(
+                    child: Column(mainAxisSize: MainAxisSize.min, children: [
+                      SgLogo(taille: 76),
+                      SizedBox(height: 14),
+                      Text('SG Consulting Immo', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700)),
+                      SizedBox(height: 2),
+                      Text('Espace propriétaire', style: TextStyle(color: Color(0xFFa9b6cc), fontSize: 13)),
+                    ]),
                   ),
-                ),
-                const SizedBox(height: 20),
-                Text('Code oublié ? Contactez l\'agence.', style: TextStyle(color: Colors.grey.shade600)),
-              ],
+                ]),
+              ),
             ),
-          ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(26, 32, 26, 32),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Text('Bon retour',
+                      style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: SG.texte, letterSpacing: -0.3)),
+                  const SizedBox(height: 6),
+                  const Text("Connectez-vous avec le numéro et le code remis par l'agence.",
+                      style: TextStyle(fontSize: 14, color: SG.gris)),
+                  const SizedBox(height: 24),
+                  _libelle('Téléphone'),
+                  TextField(controller: _tel, keyboardType: TextInputType.phone, decoration: _champ('06 000 00 00')),
+                  const SizedBox(height: 18),
+                  _libelle("Code d'accès"),
+                  TextField(
+                    controller: _code,
+                    obscureText: _masquer,
+                    onSubmitted: (_) => _connexion(),
+                    decoration: _champ(
+                      '••••••',
+                      suffixe: IconButton(
+                        tooltip: _masquer ? 'Afficher le code' : 'Masquer le code',
+                        icon: Icon(_masquer ? Icons.visibility_off_outlined : Icons.visibility_outlined, color: SG.gris),
+                        onPressed: () => setState(() => _masquer = !_masquer),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  CheckboxListTile(
+                    value: _resterConnecte,
+                    onChanged: (v) => setState(() => _resterConnecte = v ?? true),
+                    title: const Text('Rester connecté', style: TextStyle(fontSize: 14)),
+                    controlAffinity: ListTileControlAffinity.leading,
+                    contentPadding: EdgeInsets.zero,
+                    dense: true,
+                    activeColor: SG.bleu,
+                  ),
+                  const SizedBox(height: 14),
+                  SizedBox(
+                    height: 54,
+                    child: ElevatedButton(
+                      onPressed: _chargement ? null : _connexion,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: SG.bleu,
+                        foregroundColor: Colors.white,
+                        elevation: 6,
+                        shadowColor: SG.bleu.withValues(alpha: 0.4),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                      ),
+                      child: _chargement
+                          ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2.5))
+                          : const Text('Se connecter', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  const Text("Code oublié ? Contactez l'agence.",
+                      textAlign: TextAlign.center, style: TextStyle(fontSize: 13, color: SG.gris)),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );

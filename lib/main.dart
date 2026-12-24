@@ -4,6 +4,8 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'firebase_options.dart';
 import 'theme.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'ui/sg_ui.dart';
 import 'screens/login_screen.dart';
 import 'screens/accueil_screen.dart';
 import 'services/session_service.dart';
@@ -25,9 +27,10 @@ class SGProprietairesApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: bleuSG, primary: bleuSG),
-        scaffoldBackgroundColor: fondSG,
+        scaffoldBackgroundColor: SG.fond,
         appBarTheme: const AppBarTheme(backgroundColor: bleuSG, foregroundColor: Colors.white),
         useMaterial3: true,
+        textTheme: GoogleFonts.plusJakartaSansTextTheme(),
       ),
       home: const AuthGate(),
     );
@@ -50,6 +53,7 @@ class _AuthGateState extends State<AuthGate> {
   }
 
   Future<void> _demarrer() async {
+    final attente = Future.delayed(const Duration(milliseconds: 2600));
     Widget ecran = const LoginScreen();
     try {
       final s = await SessionService.lire();
@@ -71,13 +75,18 @@ class _AuthGateState extends State<AuthGate> {
         }
       }
     } catch (_) {}
+    await attente;
     if (!mounted) return;
-    Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => ecran));
+    Navigator.pushReplacement(
+      context,
+      PageRouteBuilder(
+        transitionDuration: const Duration(milliseconds: 450),
+        pageBuilder: (_, __, ___) => ecran,
+        transitionsBuilder: (_, a, __, child) => FadeTransition(opacity: a, child: child),
+      ),
+    );
   }
 
   @override
-  Widget build(BuildContext context) => const Scaffold(
-        backgroundColor: bleuSG,
-        body: Center(child: CircularProgressIndicator(color: Colors.white)),
-      );
+  Widget build(BuildContext context) => const SgSplash();
 }

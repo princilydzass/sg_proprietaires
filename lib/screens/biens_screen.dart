@@ -19,7 +19,7 @@ class BiensScreen extends StatelessWidget {
           final docs = snap.data!.docs;
           if (docs.isEmpty) return videSG(Icons.apartment, 'Aucun bien enregistré à votre nom');
           return ListView.builder(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 110),
             itemCount: docs.length,
             itemBuilder: (context, i) {
               final d = docs[i].data() as Map<String, dynamic>;

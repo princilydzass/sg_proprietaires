@@ -46,7 +46,7 @@ class PaiementsScreen extends StatelessWidget {
               child: docs.isEmpty
                   ? videSG(Icons.payments_outlined, 'Aucun versement pour le moment')
                   : ListView.builder(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 110),
                       itemCount: docs.length,
                       itemBuilder: (context, i) {
                         final d = docs[i].data() as Map<String, dynamic>;

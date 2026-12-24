@@ -32,7 +32,7 @@ class NotificationsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Notifications'), automaticallyImplyLeading: false),
+      appBar: AppBar(title: const Text('Notifications')),
       body: StreamBuilder<QuerySnapshot>(
         stream: FirebaseFirestore.instance
             .collection('notificationsProprietaires')

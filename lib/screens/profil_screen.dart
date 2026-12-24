@@ -74,7 +74,7 @@ class ProfilScreen extends StatelessWidget {
                 subtitle: Text((v ?? '').toString().isEmpty ? '—' : v.toString(),
                     style: const TextStyle(fontSize: 15, color: Colors.black87)),
               );
-          return ListView(padding: const EdgeInsets.all(16), children: [
+          return ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 110), children: [
             const SizedBox(height: 8),
             const Center(
               child: CircleAvatar(radius: 42, backgroundColor: bleuSG, child: Icon(Icons.person, size: 46, color: Colors.white)),
