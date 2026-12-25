@@ -36,11 +36,15 @@ jobs:
           path: |
             build/app/outputs/flutter-apk/app-release.apk
             build/app/outputs/bundle/release/app-release.aab
-      - name: Copier l'APK pour le téléchargement
-        run: cp build/app/outputs/flutter-apk/app-release.apk SG_Proprietaires.apk
+      - name: Copier l'APK et le bundle pour le téléchargement
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk SG_Proprietaires.apk
+          cp build/app/outputs/bundle/release/app-release.aab SG_Proprietaires_PlayStore.aab
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: test
           name: Version de test
           prerelease: true
-          files: SG_Proprietaires.apk
+          files: |
+            SG_Proprietaires.apk
+            SG_Proprietaires_PlayStore.aab
